@@ -1,0 +1,26 @@
+name: Python Test
+
+on:
+  push:
+    branches: [ "develop", "feature" ]
+
+permissions:
+  contents: read
+
+jobs:
+  deps_test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.10"
+    - name: Install dependencies
+      run: |
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+    - name: Test with pytest
+      run: |
+        python test_calculator.py
